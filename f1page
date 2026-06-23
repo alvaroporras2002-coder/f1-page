@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Racing Pulse</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --panel:rgba(255,255,255,.06);
+      --panel-2:rgba(255,255,255,.09);
+      --text:#f4f7fb;
+      --muted:rgba(244,247,251,.72);
+      --line:rgba(255,255,255,.12);
+      --accent:#ff3b30;
+      --accent-2:#ffb000;
+      --accent-3:#20d3ff;
+      --shadow:0 24px 80px rgba(0,0,0,.38);
+      --radius:28px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,59,48,.22), transparent 28%),
+        radial-gradient(circle at top right, rgba(32,211,255,.14), transparent 25%),
+        linear-gradient(180deg, #090c10 0%, #101722 45%, #0b0f14 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    .wrap{max-width:1180px;margin:0 auto;padding:24px}
+    .nav{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter: blur(18px);
+      background:rgba(9,12,16,.68);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+    .brand-mark{
+      width:38px;height:38px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg, var(--accent), #ff7a18);
+      box-shadow:0 10px 30px rgba(255,59,48,.32);
+      font-size:18px;
+    }
+    .nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .nav-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+    .hero{
+      padding:30px 0 26px;
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .hero-copy,.hero-card,.section-card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius)}
+    .hero-copy{padding:34px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;
+      background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#ffd9d6;font-weight:700;font-size:14px
+    }
+    h1{margin:18px 0 12px;font-size:clamp(3rem,7vw,6.1rem);line-height:.95;letter-spacing:-.06em}
+    h1 .hot{color:#ff7070}
+    .lede{font-size:1.08rem;line-height:1.8;color:var(--muted);max-width:62ch;margin:0 0 26px}
+    .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 20px;border-radius:16px;text-decoration:none;font-weight:800;border:1px solid transparent;transition:.2s transform,.2s opacity
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(135deg, var(--accent), #ff7a18);color:white;box-shadow:0 14px 30px rgba(255,59,48,.25)}
+    .btn-secondary{background:rgba(255,255,255,.08);color:var(--text);border-color:rgba(255,255,255,.15)}
+    .hero-card{overflow:hidden;position:relative;display:grid;grid-template-rows:auto 1fr}
+    .hero-art{
+      min-height:320px;
+      background:
+        linear-gradient(180deg, rgba(11,15,20,.05), rgba(11,15,20,.88)),
+        url('https://images.unsplash.com/photo-1504704911898-68304f7b2d1d?auto=format&fit=crop&w=1200&q=80') center/cover;
+      position:relative;
+    }
+    .hero-art::after{
+      content:'';position:absolute;inset:auto 18px 18px 18px;height:110px;border-radius:22px;
+      background:linear-gradient(135deg, rgba(0,0,0,.56), rgba(255,59,48,.2));
+      border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)
+    }
+    .hero-stat{padding:18px 22px 24px}
+    .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .stat{padding:14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+    .stat b{display:block;font-size:1.2rem;margin-bottom:4px}
+    .stat span{color:var(--muted);font-size:.9rem}
+    .section{padding:16px 0 28px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:10px 0 16px}
+    .section-head h2{margin:0;font-size:clamp(1.6rem,3vw,2.4rem)}
+    .section-head p{margin:0;color:var(--muted);max-width:60ch}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);min-height:180px}
+    .card .icon{font-size:2rem;display:inline-grid;place-items:center;width:54px;height:54px;border-radius:18px;background:rgba(255,255,255,.08);margin-bottom:14px}
+    .card h3{margin:0 0 8px;font-size:1.1rem}
+    .card p{margin:0;color:var(--muted);line-height:1.7}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .timeline{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .steps{display:grid;gap:14px;margin-top:18px}
+    .step{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+    .num{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg, var(--accent-3), #7ad7ff);color:#04111a;display:grid;place-items:center;font-weight:900}
+    .step h4{margin:0 0 4px}
+    .step p{margin:0;color:var(--muted);line-height:1.6}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .shot{height:240px;border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line);box-shadow:var(--shadow);background:#0f141b}
+    .shot::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg, transparent, rgba(0,0,0,.7))}
+    .shot span{position:absolute;left:16px;bottom:14px;font-weight:800;letter-spacing:.2px}
+    .shot.a{background:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80') center/cover}
+    .shot.b{background:url('https://images.unsplash.com/photo-1551836022-4c4c79ecde51?auto=format&fit=crop&w=1200&q=80') center/cover}
+    .shot.c{background:url('https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=1200&q=80') center/cover}
+    .footer-cta{
+      margin:22px 0 8px;padding:28px;background:linear-gradient(135deg, rgba(255,59,48,.18), rgba(255,176,0,.12));
+      border:1px solid rgba(255,255,255,.14);border-radius:32px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:var(--shadow)
+    }
+    .footer-cta p{margin:0;color:var(--muted);max-width:62ch;line-height:1.7}
+    .fine{padding:18px 0 28px;color:rgba(244,247,251,.54);font-size:.92rem;text-align:center}
+    @media (max-width: 960px){
+      .hero,.split,.grid-4,.gallery{grid-template-columns:1fr}
+      .nav-inner{flex-direction:column;align-items:flex-start}
+      .nav-links{justify-content:flex-start}
+      .hero-copy{padding:26px}
+    }
+    @media (max-width: 560px){
+      .wrap,.nav-inner{padding-left:16px;padding-right:16px}
+      h1{font-size:clamp(2.6rem,14vw,4rem)}
+      .footer-cta{flex-direction:column;align-items:flex-start}
+      .stat-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand"><div class="brand-mark">F1</div><div>Racing Pulse</div></div>
+      <nav class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#equipo">Equipos</a>
+        <a href="#cronica">Cronología</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="pill">🏁 Velocidad · estrategia · adrenalina</span>
+        <h1>Una web hecha para vivir la <span class="hot">pista</span>.</h1>
+        <p class="lede">
+          Una landing deportiva con estética oscura, acentos rojos y bloques pensados para mostrar pilotos, equipos, momentos icónicos y contenido de temporada.
+          Ideal para un fan site, portfolio o proyecto temático de motorsport.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#galeria">Ver galería</a>
+          <a class="btn btn-secondary" href="#cronica">Explorar la historia</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-art"></div>
+        <div class="hero-stat">
+          <div class="stat-grid">
+            <div class="stat"><b>20+</b><span>Temas de contenido</span></div>
+            <div class="stat"><b>4</b><span>Bloques principales</span></div>
+            <div class="stat"><b>100%</b><span>Responsive</span></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="equipo">
+      <div class="section-head">
+        <div>
+          <h2>Bloques clave</h2>
+          <p>Cuatro tarjetas para presentar el proyecto con una lectura rápida y visual.</p>
+        </div>
+      </div>
+      <div class="grid-4">
+        <article class="card"><div class="icon">⚡</div><h3>Rendimiento</h3><p>Mensajes cortos, potentes y orientados a la acción para captar atención al instante.</p></article>
+        <article class="card"><div class="icon">🏎️</div><h3>Competencia</h3><p>Espacio para hablar de pilotos, equipos y rivalidades con estilo editorial.</p></article>
+        <article class="card"><div class="icon">📸</div><h3>Contenido visual</h3><p>Galería ideal para imágenes, reels, posters o momentos destacados de temporada.</p></article>
+        <article class="card"><div class="icon">🛰️</div><h3>Datos rápidos</h3><p>Perfecto para estadísticas, posiciones, calendario o fichas de cada carrera.</p></article>
+      </div>
+    </section>
+
+    <section class="section split" id="cronica">
+      <div class="timeline">
+        <div class="section-head" style="margin-top:0">
+          <div>
+            <h2>Crónica de temporada</h2>
+            <p>Una línea narrativa para resumir el viaje del proyecto o de la temporada.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><div><h4>Arranque</h4><p>Presenta el concepto, el estilo visual y la identidad del sitio.</p></div></div>
+          <div class="step"><div class="num">2</div><div><h4>Momento clave</h4><p>Destaca una carrera, una batalla histórica o un piloto favorito.</p></div></div>
+          <div class="step"><div class="num">3</div><div><h4>Cierre</h4><p>Invita a seguir el proyecto, ver redes o explorar nuevos contenidos.</p></div></div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="section-head" style="margin-top:0">
+          <div>
+            <h2>Sección flexible</h2>
+            <p>La puedes convertir en calendario, ranking, blog o página de noticias.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="num">A</div><div><h4>Calendario</h4><p>Listo para fechas de carrera, práctica, clasificación y sprint.</p></div></div>
+          <div class="step"><div class="num">B</div><div><h4>Ranking</h4><p>Espacio para posiciones, puntos y resultados destacados.</p></div></div>
+          <div class="step"><div class="num">C</div><div><h4>CTA</h4><p>Botón para redes, comunidad, newsletter o contacto directo.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="section-head">
+        <div>
+          <h2>Galería</h2>
+          <p>Imágenes amplias, cinematográficas, con una sensación de velocidad y pista real.</p>
+        </div>
+      </div>
+      <div class="gallery">
+        <div class="shot a"><span>Batalla en pista</span></div>
+        <div class="shot b"><span>Pit lane / estrategia</span></div>
+        <div class="shot c"><span>Momento icónico</span></div>
+      </div>
+    </section>
+
+    <section class="footer-cta" id="contacto">
+      <div>
+        <h2 style="margin:0 0 8px">¿La quieres más deportiva o más tipo revista?</h2>
+        <p>Esta base ya está lista para convertirla en una web de F1, fan page, historia de pilotos o una landing moderna con acceso a redes.</p>
+      </div>
+      <a class="btn btn-primary" href="https://github.com" target="_blank" rel="noreferrer">Subir a GitHub</a>
+    </section>
+
+    <div class="fine">Racing Pulse · HTML/CSS simple · lista para editar y publicar</div>
+  </main>
+</body>
+</html>
